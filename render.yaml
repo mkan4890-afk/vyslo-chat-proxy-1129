@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: vyslo-chat-embed
+    runtime: node
+    plan: free
+    buildCommand: echo ok
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: TARGET_URL
+        value: https://vyslo-chat10142245.edgeone.dev/
