@@ -10,8 +10,9 @@ const agent = new https.Agent({ keepAlive: true, maxSockets: 256 });
 const HOP = /^(connection|keep-alive|proxy-authenticate|proxy-authorization|te|trailer|transfer-encoding|upgrade)$/i;
 
 function clientIp(req) {
+  /* cf-connecting-ip は Render の前にいる Cloudflare が上書きするので偽装できない */
   return String(req.headers['cf-connecting-ip'] || req.headers['true-client-ip'] ||
-    (req.headers['x-forwarded-for'] || '').split(',')[0] || req.socket.remoteAddress || '').trim();
+    (req.headers['x-forwarded-for'] || '').split(',')[0] || req.socket.remoteAddress || '').trim().replace(/^::ffff:/, '');
 }
 function upHeaders(req) {
   const h = { ...req.headers, host: TARGET.host };
@@ -19,7 +20,9 @@ function upHeaders(req) {
   for (const k of Object.keys(h)) if (/^(x-proxy-|eo-|x-render-|rndr-|cf-)/i.test(k) || HOP.test(k)) delete h[k];
   const ip = clientIp(req);
   h['x-forwarded-for'] = ip; h['x-proxy-client-ip'] = ip;
-  if (process.env.PROXY_SECRET) h['x-proxy-secret'] = process.env.PROXY_SECRET;
+  /* Vyslo 側はこの合言葉が一致したときだけ x-proxy-client-ip を本当のIPとして記録する。
+     Render の環境変数 PROXY_SECRET で上書きできる（変えるなら EdgeOne 側の PROXY_SECRET も同じ値に）。 */
+  h['x-proxy-secret'] = process.env.PROXY_SECRET || '0c21ce19a96b41e9a0cae8d7ce4a8a8c4f04b12c60276554';
   return h;
 }
 
