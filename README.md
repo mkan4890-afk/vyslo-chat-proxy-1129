@@ -1,3 +1,8 @@
 # vyslo-chat-embed
 Render用。TARGET_URL（既定: https://vyslo-chat10142245.edgeone.dev/）をサーバー経由で画面いっぱいに配信します。
 Start: `node server.js` / Health: `/healthz` / 任意: PROXY_SECRET
+
+## 注意（公開URLについて）
+- Render で公開するときは、**URL（サービス名）に必ず `mfmikakann-site` を含めること**。
+  - 例: `https://mfmikakann-site-vyslo-chat-proxy.onrender.com`
+- Render の URL はサービス名から決まるため、`render.yaml` の `name` や Render ダッシュボードのサービス名を変更する場合も `mfmikakann-site` を外さないでください。
