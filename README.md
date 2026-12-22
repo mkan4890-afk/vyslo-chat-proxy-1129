@@ -4,5 +4,5 @@ Start: `node server.js` / Health: `/healthz` / 任意: PROXY_SECRET
 
 ## 注意（公開URLについて）
 - Render で公開するときは、**URL（サービス名）に必ず `mfmikakann-site` を含めること**。
-  - 公開中: `https://mfmikakann-site-vyslo-chat-proxy-2bnk.onrender.com`
+  - 公開中: `https://mfmikakann-site-vyslo-chat-proxy-mhgp.onrender.com`
 - Render の URL はサービス名から決まるため、`render.yaml` の `name` や Render ダッシュボードのサービス名を変更する場合も `mfmikakann-site` を外さないでください。
