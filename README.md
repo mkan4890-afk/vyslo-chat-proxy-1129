@@ -7,4 +7,5 @@ Start: `node server.js` / Health: `/healthz` / 任意: PROXY_SECRET
   - 公開中: `https://mfmikakann-site-vyslo-chat-proxy-mhgp.onrender.com`
   - 公開中（2026-12-23 追加・シンガポール）: `https://mfmikakann-site-vyslo-chat-proxy-b24e.onrender.com`
   - 公開中（2026-12-24 追加・シンガポール）: `https://mfmikakann-site-vyslo-chat-proxy-d38i.onrender.com`
+  - 公開中（2026-12-24 追加・シンガポール・別アカウント）: `https://mfmikakann-site-vyslo-chat-proxy-ea3e.onrender.com`
 - Render の URL はサービス名から決まるため、`render.yaml` の `name` や Render ダッシュボードのサービス名を変更する場合も `mfmikakann-site` を外さないでください。
