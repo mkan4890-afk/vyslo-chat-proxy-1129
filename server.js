@@ -21,8 +21,8 @@ function upHeaders(req) {
   const ip = clientIp(req);
   h['x-forwarded-for'] = ip; h['x-proxy-client-ip'] = ip;
   /* Vyslo 側はこの合言葉が一致したときだけ x-proxy-client-ip を本当のIPとして記録する。
-     Render の環境変数 PROXY_SECRET で上書きできる（変えるなら EdgeOne 側の PROXY_SECRET も同じ値に）。 */
-  h['x-proxy-secret'] = process.env.PROXY_SECRET || '0c21ce19a96b41e9a0cae8d7ce4a8a8c4f04b12c60276554';
+     Render の環境変数 PROXY_SECRET で設定する（コードには値を書かない）（変えるなら EdgeOne 側の PROXY_SECRET も同じ値に）。 */
+  if (process.env.PROXY_SECRET) h['x-proxy-secret'] = process.env.PROXY_SECRET;
   return h;
 }
 
